@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Aya ❤️</title>
+    <style>
+        :root {
+            --primary: #d6335c;
+            --primary-dark: #800e2e;
+            --gold: #d4af37;
+            --card-bg: rgba(28, 10, 18, 0.88);
+            --text-light: #fce8ef;
+            --text-muted: #e0b0bc;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', 'Segoe UI', serif;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #2b0814 0%, #0f0206 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        #main-content {
+            max-width: 580px;
+            width: 90%;
+            margin: 2rem auto;
+            text-align: center;
+            animation: fadeIn 1.5s ease-in-out;
+            z-index: 10;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            padding: 2.5rem 2rem;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .photo-container {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            margin: 0 auto 1.5rem auto;
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(45deg, var(--gold), var(--primary));
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        h1 {
+            color: var(--gold);
+            font-size: 2.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        #countdown-container {
+            margin: 1.5rem 0;
+            padding: 1.2rem;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            border: 1px solid rgba(214, 51, 92, 0.25);
+        }
+
+        .countdown-title {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.8rem;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .time-box {
+            background: rgba(30, 8, 16, 0.85);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            padding: 8px 12px;
+            border-radius: 10px;
+            min-width: 65px;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        .time-box label {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .message {
+            line-height: 1.9;
+            font-size: 1.05rem;
+            color: var(--text-light);
+            margin: 2rem 0;
+            text-align: left;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-weight: 300;
+        }
+
+        .audio-player {
+            background: rgba(0, 0, 0, 0.45);
+            padding: 1.2rem;
+            border-radius: 15px;
+            margin-top: 1rem;
+            border: 1px solid rgba(214, 51, 92, 0.25);
+        }
+
+        audio {
+            width: 100%;
+            height: 40px;
+            margin-top: 8px;
+            filter: invert(0.9) hue-rotate(280deg);
+        }
+
+        /* Heart Rain Styling */
+        .heart-rain {
+            position: fixed;
+            top: -10px;
+            color: rgba(214, 51, 92, 0.6);
+            font-size: 1.2rem;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-content">
+        <div class="card">
+            <!-- Photo -->
+            <div class="photo-container">
+                <img src="our-photo.jpg" alt="Aya & Youssef" onerror="this.src='https://via.placeholder.com/220/800e2e/d4af37?text=Aya+%26+Youssef'">
+            </div>
+
+            <h1>Happy Birthday, Aya 🌹</h1>
+
+            <!-- Countdown Timer -->
+            <div id="countdown-container">
+                <div class="countdown-title" id="timer-title">Counting down to your special day ✨</div>
+                <div class="timer" id="timer">
+                    <div class="time-box"><span id="days">00</span><label>Days</label></div>
+                    <div class="time-box"><span id="hours">00</span><label>Hours</label></div>
+                    <div class="time-box"><span id="minutes">00</span><label>Mins</label></div>
+                    <div class="time-box"><span id="seconds">00</span><label>Secs</label></div>
+                </div>
+            </div>
+
+            <!-- Romantic Message -->
+            <div class="message">
+                <p><strong>To My Soulmate, My Everything,</strong></p>
+                <br>
+                <p>August 1st isn't just another day on the calendar—it's the day the universe gave me my greatest blessing. Looking at you, at us, I am constantly reminded of how deeply lucky I am to share this life with you.</p>
+                <br>
+                <p>Thank you for your warmth, your sweetness, and for bringing a kind of love into my life that I always dreamed of. Every moment spent by your side feels like home.</p>
+                <br>
+                <p>May this year bring you as much pure happiness, comfort, and peace as you bring to my heart every single day. I will forever hold your hand through it all.</p>
+                <br>
+                <p style="text-align: right; font-weight: 600; color: var(--gold);">Forever & Always,<br>Youssef 💍</p>
+            </div>
+
+            <!-- Audio Player -->
+            <div class="audio-player">
+                <p style="font-size: 0.85rem; color: var(--gold); font-weight: bold; letter-spacing: 1px;">🎶 OUR SONG</p>
+                <audio id="bg-music" controls loop>
+                    <source src="our-song.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Countdown Timer (Targeting August 1, 2026)
+        const targetDate = new Date("August 1, 2026 00:00:00").getTime();
+
+        const timer = setInterval(() => {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                clearInterval(timer);
+                document.getElementById("timer-title").innerText = "🎉 IT'S YOUR SPECIAL DAY! HAPPY BIRTHDAY! 🎉";
+                document.getElementById("timer").style.display = "none";
+                return;
+            }
+
+            document.getElementById("days").innerText = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+            document.getElementById("hours").innerText = String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+            document.getElementById("seconds").innerText = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, '0');
+        }, 1000);
+
+        // 2. Heart Rain Generator
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-rain');
+            heart.innerText = ['❤️', '💖', '🌹', '✨'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+            heart.style.fontSize = Math.random() * 10 + 15 + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => { heart.remove(); }, 7000);
+        }
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
